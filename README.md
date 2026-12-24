@@ -61,8 +61,8 @@ locally. After step 3, CI enforces the same rules on PRs (the layer that
   every fmt/lint/test suite; only real source changes pay for toolchain
   invocation. Detection is by staged/changed file suffix, not by manifest
   existence, so a README-only commit on a Rust project still skips cargo.
-  **Five languages are configured out-of-box**: Rust, Go, Node.js
-  (React/Vue/Svelte/...), Python, Java. The detector also recognises
+  **Six languages are configured out-of-box**: Rust, Go, Node.js
+  (React/Vue/Svelte/...), Python, Java, Swift. The detector also recognises
   PHP, Perl, C# suffixes -- these become active the moment a consumer
   adds the corresponding `[lang_tools]` entries (no code change needed;
   see [Adding or customizing a language](#adding-or-customizing-a-language)).
@@ -110,7 +110,7 @@ max_total_message_length=200
 
 [lang_tools]
 # Format: lang:stage=command   ($FILES = staged/changed files)
-# Five languages configured out-of-box; add more (php, perl, csharp, ...)
+# Six languages configured out-of-box; add more (php, perl, csharp, ...)
 # by following "Adding or customizing a language" below.
 rust:fmt=cargo fmt --check
 rust:lint=cargo clippy --all-targets -- -D warnings
@@ -125,6 +125,7 @@ python:fmt=ruff format --check .
 python:lint=ruff check .
 python:test=pytest
 java:test=mvn test
+swift:lint=swiftc -typecheck $FILES
 # leave a stage empty to disable it for a language
 ```
 
@@ -152,7 +153,7 @@ java:test=mvn test
 
 Per-language fmt / lint / test commands. Format: `lang:stage=command`.
 
-- **`lang`** -- any language key. Out-of-box: `{rust, go, nodejs, python, java}`.
+- **`lang`** -- any language key. Out-of-box: `{rust, go, nodejs, python, java, swift}`.
   The detector also recognises `{php, perl, csharp}`; add entries for them
   to enable (see [Adding or customizing a language](#adding-or-customizing-a-language)).
 - **`stage`** in `{fmt, lint, test}`. `fmt` and `lint` run in pre-commit;
@@ -249,6 +250,13 @@ Note: step 1 is required because language detection is by file suffix,
 not by reading `[lang_tools]` keys. This keeps detection cheap (one grep
 per language) and decouples "which files trigger tools" from "which
 commands run".
+
+Swift is configured out-of-box with a toolchain-only baseline
+(`swift:lint=swiftc -typecheck $FILES`, run at pre-commit), so it works for
+single-file / non-SPM projects without extra installs. SPM packages should
+enable `swift:test=swift test` (pre-push) and may swap lint for SwiftLint.
+Formatting is left per-project; enable it with
+`swift:fmt=swift-format lint --strict $FILES` (`brew install swift-format`).
 
 ### Branch matching (`[allowed_branches]`)
 

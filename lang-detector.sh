@@ -6,8 +6,8 @@
 # no recognised suffix and therefore skips every language tool, matching
 # the existing Rust-only behaviour for non-source commits.
 #
-# Five languages are configured out-of-box in hook-rules.conf [lang_tools]:
-# rust, go, nodejs, python, java. The detector below also recognises
+# Six languages are configured out-of-box in hook-rules.conf [lang_tools]:
+# rust, go, nodejs, python, java, swift. The detector below also recognises
 # php, perl, csharp suffixes -- these become active the moment a consumer
 # adds the corresponding [lang_tools] entries (see README "Adding or
 # customizing a language"). No code change is needed to enable them.
@@ -36,6 +36,7 @@ detect_languages() {
     printf '%s\n' "$files" | grep -qE '\.(js|ts|jsx|tsx|mjs|cjs|vue|svelte|astro)$' && langs+=("nodejs")
     printf '%s\n' "$files" | grep -qE '\.(java|kt)$'        && langs+=("java")
     printf '%s\n' "$files" | grep -qE '\.py$'               && langs+=("python")
+    printf '%s\n' "$files" | grep -qE '\.swift$'            && langs+=("swift")
     # Recognised but NOT configured out-of-box -- add [lang_tools] entries
     # to enable (see README "Adding or customizing a language"):
     printf '%s\n' "$files" | grep -qE '\.php$'              && langs+=("php")
