@@ -1,5 +1,7 @@
 # code-hooks
 
+[![CI](https://github.com/mose-x/code-hooks/actions/workflows/ci.yml/badge.svg)](https://github.com/mose-x/code-hooks/actions/workflows/ci.yml) [![commit-lint](https://github.com/mose-x/code-hooks/actions/workflows/commit-lint.yml/badge.svg)](https://github.com/mose-x/code-hooks/actions/workflows/commit-lint.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey)
+
 Public repo hosting shared git hooks for any repo that adopts them.
 
 The hooks themselves (`pre-commit`, `commit-msg`, `pre-push`) are never committed
